@@ -1,26 +1,46 @@
-@import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+@keyframes dot-animation {
+  0% { opacity: 0; }
+  33% { opacity: 1; }
+  66% { opacity: 1; }
+  100% { opacity: 0; }
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+.typing-dots .dot {
+  animation-name: dot-animation;
+  animation-duration: 1.5s;
+  animation-iteration-count: infinite;
+  opacity: 0; /* Começa escondido */
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+.typing-dots .dot-1 {
+  animation-delay: 0s;
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+.typing-dots .dot-2 {
+  animation-delay: 0.5s;
+}
+
+.typing-dots .dot-3 {
+  animation-delay: 1s;
+}
+
+.scrollbar-hide {
+  -ms-overflow-style: none; /* IE e Edge */
+  scrollbar-width: none;  /* Firefox */
+}
+
+.scrollbar-hide::-webkit-scrollbar {
+  display: none; /* Chrome, Safari e Opera */
+}
+
+/* Certifique-se de que o Tailwind CSS esteja importado no globals.css */
+/* Geralmente, estas linhas já estão presentes: */
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Opcional: Para garantir que o dark mode seja ativado com a classe 'dark' */
+html.dark {
+  color-scheme: dark; /* Ajusta o esquema de cores padrão do navegador para dark */
 }
